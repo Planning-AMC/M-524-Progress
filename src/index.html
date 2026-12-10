@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M-524 SEWA Line 7A/7B - 3D Model - Rev 26 DRAFT</title>
+<style>
+{{include:styles.css}}
+</style></head><body>
+<svg id="pdefs" width="0" height="0" style="position:absolute;left:-9999px;top:0" aria-hidden="true"><defs><pattern id="hp-EXC" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fff"/><rect width="4" height="8" fill="#F2C500"/></pattern><pattern id="hp-PIPE" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fff"/><rect width="4" height="8" fill="#FF8C00"/></pattern><pattern id="hp-CK" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fff"/><rect width="4" height="8" fill="#EF6925"/></pattern><pattern id="hp-BF" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fff"/><rect width="4" height="8" fill="#2E9E44"/></pattern></defs></svg>
+<header><h1 title="Tender 2000000541 &middot; whole network CH 0+000 to 23+399.45 &middot; approved: sheets 04-09 (CH 1+500 to 4+500)">M-524 &middot; SEWA Water Transmission Lines, Bedai to Al Falaj PS &middot; Line 7A (DN900) &amp; 7B (DN1200) GRE<span class="hi">&#9432;</span></h1><span class="draft">DRAFT Rev 26 &middot; 10-Dec-26</span></header>
+<div id="wrap">
+<div id="side">
+ <h3>Sections</h3><div class="secs" id="secs"></div>
+ <div class="note" style="margin-top:10px">Display settings, Print and Help (?) are in the top bar. <b>&laquo;</b> or the S key hides this list.</div>
+</div>
+<div id="main">
+ <div id="tabs"><button id="sbtn" onclick="toggleSide()" title="Hide the section list (keyboard S)">&laquo;</button><button data-v="v3d" class="on">3D orbit</button><button data-v="vplan">Plan</button><button data-v="vprof">Longitudinal profile</button><button data-v="vreg">Gaps / conflicts / assumptions</button><span class="sp"></span><span id="champick"></span><div class="dd" id="dd_disp"><button class="ddb" id="ddb_disp" onclick="ddToggle('dd_disp')" title="Lines, base layer, layers, vertical exaggeration">Display &#9662;</button><div class="ddp">
+  <div><h6>Lines</h6>
+ <label class="ck"><input type="checkbox" id="l7A" checked> Line 7A - DN900 GRE</label>
+ <label class="ck"><input type="checkbox" id="l7B" checked> Line 7B - DN1200 GRE</label>
+  <h6>Layers</h6>
+ <label class="ck"><input type="checkbox" id="yRZ" checked> Restrained pipe zones</label>
+ <label class="ck"><input type="checkbox" id="yCH" checked> Chambers / bends</label>
+ <label class="ck"><input type="checkbox" id="yGL" checked> Existing ground level</label>
+ <label class="ck"><input type="checkbox" id="yLB" checked> Labels</label>
+ <label class="ck"><input type="checkbox" id="yPG" checked> Progress (pipeline)</label>
+ <label class="ck"><input type="checkbox" id="yDT"> Details (sizes, levels, coordinates)</label>
+  <h6>3D vertical exaggeration</h6>
+ <div id="ve"></div><div class="note">1x is true scale. Plan lengths are never exaggerated.</div></div>
+  <div><h6>Base layer (3D and plan)</h6>
+ <label class="ck"><input type="radio" name="base" value="none" checked> Pipe only</label>
+ <label class="ck"><input type="radio" name="base" value="prog"> Progress view (plain outline, no colour)</label>
+ <label class="ck"><input type="radio" name="base" value="sat"> Satellite imagery (needs internet)</label>
+ <label class="ck"><input type="radio" name="base" value="dwg"> Drawing imagery (SD-131 plan sheets)</label>
+ <label class="ck"><input type="radio" name="base" value="both"> Satellite + drawing</label>
+ <label class="ck">Opacity <input type="range" id="bop" min="20" max="100" value="75" style="vertical-align:middle;width:120px"> <span id="bopv">75%</span></label>
+ <div class="note" id="satmsg"></div>
+  <h6>Profile chainage (sheets 01-03, 10-47)</h6>
+ <label class="ck"><input type="radio" name="pbasis" value="drw"> Tender drawing chainage</label>
+ <label class="ck"><input type="radio" name="pbasis" value="pos"> Matched to route by position</label>
+ <div class="note">Changing this reloads the model.</div>
+  </div>
+ </div></div><button id="lgbtn" onclick="toggleLegend()" title="Show or hide the legend in every view">Show legend</button><div class="dd" id="dd_print"><button class="ddb" onclick="ddToggle('dd_print')" title="Print - A3 landscape">Print &#9662;</button><div class="ddp"><h6>Print - A3 landscape</h6><button class="pr" onclick="ddClose();doPrint(false)">Print this view</button> <button class="pr" onclick="ddClose();doPrint(true)">Print all views</button><div class="note" style="margin-top:6px">In the print dialog choose A3, Landscape, and turn on background graphics.</div></div></div><div class="dd" id="dd_help"><button class="ddb" onclick="ddToggle('dd_help')" title="How to read it">?</button><div class="ddp"><h6>How to read it</h6><div class="note">Click any element for its key information; <b>Details</b> on the card (or <b>Display &gt; Details</b>) shows sizes, levels and coordinates.<br><br>All pipes are drawn in their line colours. Sheets 04-09 are approved (Code B); on sheets 01-03 (on hold) and 10-47 (not approved) the alignment and profile are indicative - the sheet list and the info cards show each sheet's status.<br><br>Progress: <b>Progress entry</b> records pipeline progress by chainage - read from the daily progress sheet (<b>Refresh from sheet</b>, or <b>Paste from sheet</b> when the link cannot be read) or typed in; <b>Progress summary</b> lists completed quantities and the entry log; <b>Chamber checklist</b> records each chamber's activities with status, start and finish, and the shop drawing, material submittal and procurement status. Both show in every view. In 3D, excavation shows as an open trench around both pipes, the laid pipe in orange and backfilling as a see-through green cap; zoomed out, a trench band with one stripe per pipe (A-46). Pick <b>Progress view</b> under <b>Display</b> (base layer) for a plain outline. <b>Show legend</b> in the top bar shows or hides the legend; click a legend heading to fold that group.<br><br>The <b>&#9664;</b> / <b>&#9654;</b> buttons at the sides of the 3D, plan and profile step along the pipeline 500 m at a time on the overviews, and sheet to sheet on a chainage sheet; the &larr; / &rarr; keys do the same. Each button shows the chainage it goes to and sits on the side of the screen where that stretch lies. In 3D you can also click the pipe and press <b>Zoom to section</b> (100 m on a sheet). The &times; on the span label returns to the whole section; <b>Reset view</b> also removes the marker.<br><br>The bar under the drawing: type a chainage in <b>Go to CH</b> (7+250 or 7250, or a range such as 2+000-2+600; the G key jumps there) to zoom to its span and mark it. Click anywhere on the chainage strip to zoom there; hover it for the chainage, sheet status and progress (lanes: excavation, pipe laying 7A, pipe laying 7B, backfilling). <b>&#9666;</b> / <b>&#9656;</b> step chamber to chamber. <b>Work front</b> jumps to the latest entry of each activity (A-45). <b>Link</b> copies a link to this view or saves a copy that opens here; the model reopens at the last view in this browser.<br><br>In plan and profile, roll the mouse wheel to zoom and drag to pan. The drawing is redrawn for the new chainage window, so scale and labels stay true.<br><br>Use <b>Zoom to chamber</b> in the top bar to fly to a chamber in the 3D, plan or profile; <b>Reset view</b> returns to the whole span.<br><br><b>&laquo;</b> at the left of the top bar (or the S key) hides the section list. Labels that would overlap are hidden until you zoom in; bend labels appear once zoomed to about 500 m.</div></div></div><button onclick="unzoom()" title="Back to the whole span">Reset view</button></div>
+ <div id="stage">
+  <div class="view on" id="v3d"></div>
+  <div class="view" id="vplan"></div>
+  <div class="view" id="vprof"></div>
+  <div class="view" id="vreg"></div>
+  <div class="view" id="vsum"><h2>Progress summary - pipeline</h2><div class="note" id="ps_asof"></div><div id="psum"></div><h2>Progress log</h2><div id="ps_msg"></div><div id="plist"></div></div>
+  <div class="titleblk" id="tb"></div>
+  <div class="legend" id="legend"></div>
+  <div id="info"></div>
+  <div id="progpanel">
+   <h4>Progress entry - pipeline</h4>
+   <div class="note">Pipeline progress, CH 0+000 to 23+399.45. Each entry colours that chainage in every view.</div>
+   <div id="slbox">
+    <h5>Daily progress sheet</h5>
+    <label>Sheet link <input id="sl_url" placeholder="Paste the Google Sheets link" autocomplete="off" spellcheck="false"></label>
+    <div class="btns"><button type="button" class="pr" id="sl_go" onclick="slRefresh()" title="Reads the Excavation, Pipe Laying and Backfilling tabs of the sheet">Refresh from sheet</button><button type="button" onclick="slPasteOpen()" title="Use when the link cannot be read">Paste from sheet</button><button type="button" id="sl_rm" onclick="slRemove()">Remove sheet rows</button></div>
+    <div id="sl_msg"></div>
+    <div id="sl_paste" hidden>
+     <div class="note">In the sheet, open one tab, select the table from its heading down to the last row, copy (Ctrl+C) and paste here (Ctrl+V). Repeat for the next tab.</div>
+     <label>These rows are <select id="sl_pact"><option value="">Read from the heading</option><option value="EXC">Excavation</option><option value="PIPE">Pipe laying</option><option value="BF">Backfilling</option></select></label>
+     <textarea id="sl_ta" rows="5" spellcheck="false" placeholder="Paste the copied rows here"></textarea>
+     <div class="btns"><button type="button" class="pr" onclick="slPasteGo()">Read pasted rows</button><button type="button" onclick="slPasteClose()">Close</button></div>
+    </div>
+    <div id="sl_stat"></div>
+    <details id="sl_opt"><summary>Tab names and options</summary>
+     <label>Excavation tab <input id="sl_tEXC" autocomplete="off" spellcheck="false"></label>
+     <label>Pipe laying tab <input id="sl_tPIPE" autocomplete="off" spellcheck="false"></label>
+     <label>Backfilling tab <input id="sl_tBF" autocomplete="off" spellcheck="false"></label>
+     <label class="ck"><input type="checkbox" id="sl_auto"><span>Read the sheet each time the model opens</span></label>
+     <label class="ck"><input type="checkbox" id="sl_keep"><span>Keep the sheet link inside saved copies of the model</span></label>
+     <div class="note">Each dated row with a From - To chainage is shown as completed on that chainage. Excavation and backfilling rows apply to both pipes. Pipe laying rows apply to the pipe in the Dia column: 900 = Line 7A, 1200 = Line 7B. Rows from the sheet are replaced at every read; typed entries are kept.</div>
+    </details>
+   </div>
+   <h5>Typed entry</h5>
+   <form id="pform" autocomplete="off">
+    <label>Line <select id="pf_line"><option value="Both">7A + 7B (both pipes)</option><option value="7A">7A - DN900</option><option value="7B">7B - DN1200</option></select></label>
+    <label>Start chainage <input id="pf_from" placeholder="e.g. 1+520 or 1520"></label>
+    <label>End chainage <input id="pf_to" placeholder="e.g. 1+760 or 1760"></label>
+    <label>Activity <select id="pf_act"><option value="EXC">Excavation</option><option value="PIPE">Pipe laying</option><option value="BF">Backfilling</option></select></label>
+    <label>Activity status <select id="pf_st"><option value="NS">Not started</option><option value="IP">In progress</option><option value="C">Completed</option><option value="OH">On hold</option></select></label>
+    <label id="pf_pctl">% complete <input id="pf_pct" type="number" min="1" max="99" step="0.01" placeholder="in progress only"></label>
+    <label>Date <input id="pf_date" type="date"></label>
+    <label>Note <input id="pf_note" placeholder="optional - e.g. DPR no., gang"></label>
+    <div class="btns"><button type="submit" class="pr" id="pf_go">Add entry</button><button type="button" onclick="pfReset()">Clear form</button></div>
+    <div id="pf_msg"></div>
+   </form>
+   <h5>Save and share</h5>
+   <div class="btns"><button class="pr" onclick="progFileOut()" title="One small file with the pipeline entries and the chamber checklists - upload it to the progress folder on GitHub">Download progress file</button><button onclick="$('pg_in').click()" title="A progress file or a copy saved with Save model with progress - merged with the progress in this browser">Load progress file</button><button onclick="pgSaveFile()" title="Downloads a copy of this model with the entries inside">Save model with progress</button><input type="file" id="pg_in" accept=".json,.html,application/json,text/html" hidden onchange="if(this.files[0])progFileIn(this.files[0]);this.value=''"><button onclick="pgCsvOut()">Export CSV</button><button onclick="$('pf_file').click()">Import CSV</button><button id="pf_clr" onclick="pfClear()">Clear typed entries</button><input type="file" id="pf_file" accept=".csv,text/csv" hidden></div>
+   <div class="note" id="pstat" style="margin-top:6px"></div>
+   <div class="note" style="margin-top:6px">Entries autosave in this browser only. To put them on the website, use <b>Download progress file</b> and upload the file to the progress folder on GitHub.</div>
+  </div>
+  <div id="chkpanel">
+   <h4>Chamber checklist</h4>
+   <h5>All chambers</h5><div id="cksum"></div>
+   <h5 id="ckh">Checklist</h5><div id="ckhead"></div><div id="cklist"></div>
+   <h5>Save and share</h5>
+   <div class="btns"><button class="pr" onclick="progFileOut()" title="One small file with the pipeline entries and the chamber checklists - upload it to the progress folder on GitHub">Download progress file</button><button onclick="$('ck_in').click()" title="A progress file or a copy saved with Save model with progress - merged with the progress in this browser">Load progress file</button><button onclick="pgSaveFile()" title="Downloads a copy of this model with the pipeline entries and the chamber checklists inside">Save model with progress</button><input type="file" id="ck_in" accept=".json,.html,application/json,text/html" hidden onchange="if(this.files[0])progFileIn(this.files[0]);this.value=''"><button onclick="ckCsvOut()">Export checklist CSV</button><button onclick="$('ck_file').click()">Import checklist CSV</button><input type="file" id="ck_file" accept=".csv,text/csv" hidden></div>
+   <div id="ck_msg"></div>
+   <div class="note" id="ckstat" style="margin-top:4px"></div>
+   
+  </div>
+ </div>
+ <div id="navbar">
+  <form id="nb_go" onsubmit="goBox();return false" title="Type a chainage (7+250 or 7250) or a range (2+000-2+600) and press Enter. Keyboard G jumps here.">
+   <label for="nb_ch">Go to CH</label><input id="nb_ch" autocomplete="off" spellcheck="false" placeholder="e.g. 7+250"><button type="submit" class="pr">Go</button><span id="nb_err"></span>
+  </form>
+  <div id="nb_strip" aria-label="Chainage strip CH 0+000 to 23+399.45"><svg></svg><div id="nb_tip"></div></div>
+  <div class="nbr">
+   <button type="button" id="nb_cp" onclick="chamStep(-1)"></button><button type="button" id="nb_cn" onclick="chamStep(1)"></button>
+   <div class="dd up" id="dd_front"><button type="button" class="ddb" onclick="frontPanel();ddToggle('dd_front')" title="Jump to the latest recorded work of each activity">Work front &#9652;</button><div class="ddp" id="nb_front"></div></div>
+   <div class="dd up" id="dd_link"><button type="button" class="ddb" onclick="linkPanel();ddToggle('dd_link')" title="Link to this view, or save a copy that opens here">Link &#9652;</button><div class="ddp" id="nb_link"></div></div>
+  </div>
+ </div>
+</div></div>
+<div id="print"></div>
+<script>{{include:vendor/three.min.js}}</script>
+<script>{{include:vendor/OrbitControls.js}}</script>
+<script id="progdata" type="application/json">{{progress:pipeline}}</script>
+<script id="chkdata" type="application/json">{{progress:chambers}}</script>
+<script id="sheetcfg" type="application/json">{{config:sheet-link.json}}</script>
+<script id="startview" type="application/json">{}</script>
+<script>
+{{include:data/network.js}}
+{{include:js/00-page-copy.js}}
+{{include:data/model.js}}
+{{include:js/01-coordinates-format.js}}
+{{include:data/profile.js}}
+{{include:js/02-network-sections.js}}
+{{include:js/03-air-valve-chambers.js}}
+{{include:js/04-ic01-chamber.js}}
+{{include:js/05-progress.js}}
+{{include:js/05b-progress-files.js}}
+{{include:js/06-performance.js}}
+{{include:js/07-span-zoom.js}}
+{{include:js/08-span-arrows.js}}
+{{include:js/09-ui-legend-labels.js}}
+{{include:js/10-chamber-checklist.js}}
+{{include:js/11-chamber-progress.js}}
+{{include:js/12-chamber-picker.js}}
+{{include:js/13-base-layers.js}}
+{{include:js/14-view-3d.js}}
+{{include:js/15-svg-helpers.js}}
+{{include:js/16-view-plan.js}}
+{{include:js/17-view-profile.js}}
+{{include:js/18-registers.js}}
+{{include:js/19-daily-sheet.js}}
+{{include:js/20-info-print.js}}
+{{include:js/21-init.js}}
+{{include:js/22-navigation.js}}
+{{include:js/23-start.js}}
+</script></body></html>

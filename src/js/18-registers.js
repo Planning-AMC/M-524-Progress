@@ -1,0 +1,4 @@
+/* ---------- registers ---------- */
+function buildReg(){const h=$("vreg");const T=(title,head,rows)=>"<h2>"+title+"</h2><table class='reg'><tr>"+head.map(x=>"<th>"+x+"</th>").join("")+"</tr>"+rows.map(r=>"<tr>"+r.map(c=>"<td>"+c+"</td>").join("")+"</tr>").join("")+"</table>";
+ h.innerHTML=T("Gap list - missing or unreadable information (nothing estimated)",["No.","What is missing","Element affected","Document that would supply it"],REG.gaps)+T("Conflicts between drawings - awaiting decision",["No.","Conflict","Where","Governing source (proposed)","Treatment in this draft"],REG.conflicts)+T("Contractual / approval flags",["No.","Flag","Effect"],REG.flags)+T("Assumptions register",["No.","Assumption","Basis","Applies to","Status"],REG.assumptions)+T("Not modelled in this draft",["Item"],REG.notmodelled.map(x=>[x]))+T("Drawing register",["File","Drawing no.","Title","Rev","Engineer status","Readability","Use in this model"],REG.drawings)}
+let PGALL=false;
