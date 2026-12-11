@@ -157,6 +157,7 @@ function slPanel(){const box=$("sl_stat");if(!box)return;const sh=PG.sheet||{};i
 function slInit(){slLoad();const u=$("sl_url");u.value=SL.url;u.onchange=()=>{SL.url=u.value.trim();slSave();slMsg("")};u.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();slRefresh()}});
  for(const a of PACTS){const i=$("sl_t"+a);i.value=SL.tabs[a];i.onchange=()=>{SL.tabs[a]=i.value.trim()||SLDEF[a];i.value=SL.tabs[a];slSave()}}
  const ca=$("sl_auto"),ck=$("sl_keep");ca.checked=!!SL.auto;ca.onchange=()=>{SL.auto=ca.checked;slSave()};ck.checked=!!SL.keep;ck.onchange=()=>{SL.keep=ck.checked;slSave()};
- $("sl_ta").addEventListener("paste",()=>setTimeout(slPasteGo,40));if(SL.site){const t="Set by the site (config/sheet-link.json) - the same for everyone";for(const el of[u,ca].concat(PACTS.map(a=>$("sl_t"+a))))if(el){el.disabled=true;el.title=t}}
+ $("sl_ta").addEventListener("paste",()=>setTimeout(slPasteGo,40));slLock();
  slPanel()}
+function slLock(){const ctl=typeof isCtl==="function"&&isCtl(),t=SL.site&&!ctl?"Set by the site (config/sheet-link.json) - the same for everyone":"";for(const el of[$("sl_url"),$("sl_auto")].concat(PACTS.map(a=>$("sl_t"+a))))if(el){el.disabled=!!t;el.title=t}}
 function slBoot(){if(SL.url&&SL.auto&&slParse(SL.url))slRefresh(true)}

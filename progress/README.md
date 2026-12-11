@@ -1,6 +1,6 @@
 # Progress files
 
-Upload here every file you download from the model with **Download progress file** (Progress entry or Chamber checklist > Save and share).
+Files arrive here when a controller clicks **Publish to site** in the model. A file downloaded with **Download progress file** can also be uploaded here by hand.
 
 - Upload it as it is: do not rename, edit or delete files here.
 - The site is rebuilt from all the files in this folder together. An entry only disappears if it was deleted in the model.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the M-524 SEWA Line 7A/7B 3D model into one self-contained HTML file.
 
-    python build.py            ->  dist/index.html  (the website)
+    python build.py            ->  dist/index.html  (the website) + dist/version.json (build stamp)
                                    dist/M524-SEWA-Line7-3D-Model-RevNN-DD-MM-YY.html  (same file, for download)
 
 What it does
@@ -15,6 +15,7 @@ What it does
 Only the Python standard library is used. Any problem stops the build with a message, so a bad upload
 never replaces the website that is already published.
 """
+import datetime
 import glob
 import json
 import os
@@ -205,6 +206,10 @@ def build():
     tpl = read(os.path.join(SRC, "index.html")).replace("\r\n", "\n")
     tpl = tpl[:-1] if tpl.endswith("\n") else tpl
     pj, cj = progress_blocks()
+    # build stamp (open pages compare it with version.json to offer a reload) and the repository the
+    # controller publishes to (set by GitHub Actions; the page falls back to its own github.io address)
+    info = {"repo": os.environ.get("GITHUB_REPOSITORY", ""),
+            "build": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") + "-" + os.environ.get("GITHUB_SHA", "local")[:7]}
 
     def rep(m):
         kind, arg = m.group(1), m.group(2).strip()
@@ -214,9 +219,11 @@ def build():
             return {"pipeline": pj, "chambers": cj}[arg]
         if kind == "config":
             return config_block(arg)
+        if kind == "build" and arg == "info":
+            return page_json(info)
         fail("unknown marker " + m.group(0))
 
-    page = re.sub(r"\{\{(include|progress|config):([^}]+)\}\}", rep, tpl) + "\n"
+    page = re.sub(r"\{\{(include|progress|config|build):([^}]+)\}\}", rep, tpl) + "\n"
     m = re.search(r"DRAFT Rev (\d+) &middot; (\d\d)-(\w{3})-(\d\d)", page)
     if not m:
         fail("revision stamp 'DRAFT Rev NN &middot; DD-Mmm-YY' not found in src/index.html.")
@@ -226,6 +233,8 @@ def build():
     for f in ("index.html", name):
         with open(os.path.join(DIST, f), "w", encoding="utf-8", newline="\n") as fh:
             fh.write(page)
+    with open(os.path.join(DIST, "version.json"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(page_json({"build": info["build"]}) + "\n")
     print("built dist/index.html and dist/%s (%s bytes)" % (name, format(len(page.encode("utf-8")), ",")))
 
 
