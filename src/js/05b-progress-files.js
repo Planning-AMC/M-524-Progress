@@ -37,10 +37,11 @@ function ckMerge(A,B){const st=x=>(x&&x.stamp)||"",ad=(A&&A.data)||{},bd=(B&&B.d
  return out}
 function ckKeep(){try{localStorage.setItem(CKKEY,JSON.stringify({v:2,stamp:CK.stamp,data:CK.data}));CK.autosaved=CK.stamp}catch(e){}}
 function ckUnpub(){const P=(CKPUB&&CKPUB.data)||{};let n=0;for(const id of new Set([...Object.keys(CK.data),...Object.keys(P)]))if(ckJ(CK.data[id]||{})!==ckJ(P[id]||{}))n++;return n}
-function pubTxt(n,what){return n?"<br><span style='color:#FF0000'>"+n+" "+what+" in this browser "+(n===1?"is":"are")+" not in this page yet - <b>Download progress file</b> and upload it to the progress folder on GitHub.</span>":""}
+function pubTxt(n,what){return n?"<br><span style='color:#FF0000'>"+n+" "+what+" in this browser "+(n===1?"is":"are")+" not on the site yet - "+(typeof isCtl==="function"&&isCtl()?"click <b>Publish to site</b>.":"send a progress file to the controller.")+"</span>":""}
 /* one small file with everything entered: pipeline entries, sheet rows, deletes, chamber checklists */
-function progFileOut(){const now=new Date(),d={v:1,model:"M-524 SEWA Line 7A / 7B 3D model",saved:now.toISOString(),
-  pipeline:{stamp:PG.stamp||now.toISOString(),entries:PG.entries,sheet:PG.sheet||{},del:PG.del||{}},chambers:{v:2,stamp:CK.stamp||now.toISOString(),data:CK.data}};
+function progFileData(now){return{v:1,model:"M-524 SEWA Line 7A / 7B 3D model",saved:now.toISOString(),
+  pipeline:{stamp:PG.stamp||now.toISOString(),entries:PG.entries,sheet:PG.sheet||{},del:PG.del||{}},chambers:{v:2,stamp:CK.stamp||now.toISOString(),data:CK.data}}}
+function progFileOut(){const now=new Date(),d=progFileData(now);
  dlFile(JSON.stringify(d,null,1),"application/json","M524-SEWA-Line7-Progress-"+ddmmyy()+"-"+String(now.getHours()).padStart(2,"0")+String(now.getMinutes()).padStart(2,"0")+".json");
  const sm="Progress file downloaded - upload it to the progress folder of the GitHub repository.";pfMsg(sm,true);ckMsg(sm,true)}
 /* a progress file, or a copy saved with Save model with progress: merged with the progress in this browser */

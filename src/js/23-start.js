@@ -6,4 +6,4 @@ function navInit(){const sb=$("nb_strip");if(sb){sb.addEventListener("pointermov
  document.addEventListener("keydown",e=>{if((e.key==="g"||e.key==="G")&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const t=e.target&&e.target.tagName;if(t==="INPUT"||t==="SELECT"||t==="TEXTAREA"||(e.target&&e.target.isContentEditable))return;e.preventDefault();const i=$("nb_ch");i.focus();i.select()}});
  $("nb_ch").addEventListener("keydown",e=>{if(e.key==="Escape"){e.target.blur();$("nb_err").style.display="none"}});
  window.addEventListener("hashchange",()=>{if(location.hash===LASTHASH)return;const st=parseHash(location.hash);if(st)viewApply(st)})}
-pgLoad();pgRecalc();pgInit();slInit();ckLoad();ckInit();init3d();buildReg();sideApply();navInit();refresh();viewRestore();slBoot();
+pgLoad();pgRecalc();pgInit();slInit();ckLoad();ckInit();init3d();buildReg();sideApply();navInit();refresh();viewRestore();slBoot();pubInit();

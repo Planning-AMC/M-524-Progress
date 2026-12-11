@@ -73,7 +73,9 @@ function slApply(act,R,via,tab){const old=JSON.stringify(PG.entries.filter(e=>e.
  return old!==JSON.stringify(R.entries.map(e=>[e.line,e.from,e.to,e.date,e.note]))}
 /* link settings: kept in this browser; written into a saved copy only when asked */
 function slLoad(){let emb=null,ls=null;try{emb=JSON.parse($("sheetcfg").textContent)}catch(e){}try{ls=JSON.parse(localStorage.getItem(SLKEY)||"null")}catch(e){}
- for(const s of[emb,ls]){if(!s||s.v!==1)continue;if(typeof s.url==="string"&&(s.url||s===ls)&&!(s===ls&&!s.url&&emb&&emb.url))SL.url=s.url;if(s.tabs)for(const a of PACTS)if(typeof s.tabs[a]==="string"&&s.tabs[a].trim())SL.tabs[a]=s.tabs[a].trim();if(typeof s.auto==="boolean")SL.auto=s.auto;if(typeof s.keep==="boolean")SL.keep=s.keep}}
+ for(const s of[emb,ls]){if(!s||s.v!==1)continue;if(typeof s.url==="string"&&(s.url||s===ls)&&!(s===ls&&!s.url&&emb&&emb.url))SL.url=s.url;if(s.tabs)for(const a of PACTS)if(typeof s.tabs[a]==="string"&&s.tabs[a].trim())SL.tabs[a]=s.tabs[a].trim();if(typeof s.auto==="boolean")SL.auto=s.auto;if(typeof s.keep==="boolean")SL.keep=s.keep}
+ /* Rev 27: a link set by the site (config/sheet-link.json) governs every visitor - link, tab names and auto read; settings kept in a browser cannot switch it off */
+ SL.site=!!(emb&&emb.v===1&&typeof emb.url==="string"&&slParse(emb.url));if(SL.site){SL.url=emb.url.trim();SL.tabs=Object.assign({},SLDEF);if(emb.tabs)for(const a of PACTS)if(typeof emb.tabs[a]==="string"&&emb.tabs[a].trim())SL.tabs[a]=emb.tabs[a].trim();SL.auto=emb.auto!==false;if(typeof emb.keep==="boolean")SL.keep=emb.keep}}
 function slSave(){try{localStorage.setItem(SLKEY,JSON.stringify({v:1,url:SL.url,tabs:SL.tabs,auto:SL.auto,keep:SL.keep}))}catch(e){}}
 function slCfgOut(){const tabs={};for(const a of PACTS)tabs[a]=(!SL.keep&&/docs\.google\.com|^https?:/i.test(SL.tabs[a]))?SLDEF[a]:SL.tabs[a];return{v:1,url:SL.keep?SL.url:"",tabs,auto:SL.auto,keep:!!SL.keep}}
 function slGid(u){const m=String(u).match(/[#?&]gid=(\d+)/);return m?m[1]:null}
@@ -155,5 +157,7 @@ function slPanel(){const box=$("sl_stat");if(!box)return;const sh=PG.sheet||{};i
 function slInit(){slLoad();const u=$("sl_url");u.value=SL.url;u.onchange=()=>{SL.url=u.value.trim();slSave();slMsg("")};u.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();slRefresh()}});
  for(const a of PACTS){const i=$("sl_t"+a);i.value=SL.tabs[a];i.onchange=()=>{SL.tabs[a]=i.value.trim()||SLDEF[a];i.value=SL.tabs[a];slSave()}}
  const ca=$("sl_auto"),ck=$("sl_keep");ca.checked=!!SL.auto;ca.onchange=()=>{SL.auto=ca.checked;slSave()};ck.checked=!!SL.keep;ck.onchange=()=>{SL.keep=ck.checked;slSave()};
- $("sl_ta").addEventListener("paste",()=>setTimeout(slPasteGo,40));slPanel()}
+ $("sl_ta").addEventListener("paste",()=>setTimeout(slPasteGo,40));slLock();
+ slPanel()}
+function slLock(){const ctl=typeof isCtl==="function"&&isCtl(),t=SL.site&&!ctl?"Set by the site (config/sheet-link.json) - the same for everyone":"";for(const el of[$("sl_url"),$("sl_auto")].concat(PACTS.map(a=>$("sl_t"+a))))if(el){el.disabled=!!t;el.title=t}}
 function slBoot(){if(SL.url&&SL.auto&&slParse(SL.url))slRefresh(true)}
