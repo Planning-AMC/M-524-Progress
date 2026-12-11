@@ -37,11 +37,10 @@ Progress is entered on the website and published with one button. Everyone who o
 
 The site is public, so publishing needs a GitHub token. One controller token is used on up to 3-4 PCs.
 
-1. **Make the token (once, by the repository owner).** On github.com: your photo > **Settings > Developer settings > Personal access tokens > Fine-grained tokens > Generate new token**.
-   - Resource owner: **Planning-AMC**. Repository access: **Only select repositories > M-524-Progress**.
+1. **Make the token (once, signed in to GitHub as Planning-AMC).** Planning-AMC is a personal account, not an organisation, so no approval step is needed. On github.com: your photo > **Settings > Developer settings > Personal access tokens > Fine-grained tokens > Generate new token**.
+   - Resource owner: **Planning-AMC** (the default). Repository access: **Only select repositories > M-524-Progress**.
    - Permissions > Repository permissions > **Contents: Read and write**. Nothing else.
    - Set an expiry date (for example the contract completion date) and note it. Copy the token: GitHub shows it only once.
-   - If the organisation requires approval of fine-grained tokens, an owner approves it under the organisation's **Settings > Personal access tokens > Pending requests**.
 2. **On each controller PC:** open the site, go to **Chamber checklist** (or Progress entry) > Save and share > **Controller set-up**. Paste the token and type the person's name. The name appears on GitHub against each publish.
 3. To remove publishing from a PC: Save and share > **change** > OK.
 
