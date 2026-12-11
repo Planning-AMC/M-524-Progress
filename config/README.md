@@ -9,3 +9,5 @@ To have the website read the sheet each time it opens:
 ```
 
 The sheet must be shared as "Anyone with the link - Viewer". The website is public, so the link can be seen in the page source.
+
+From Rev 27, a link set here governs every visitor: the link, the tab names and "read each time the model opens" cannot be changed or switched off in a browser (those boxes are greyed out on the site). To stop reading the sheet, set the file back to `{"v":1}`.
