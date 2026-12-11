@@ -26,13 +26,13 @@
   <h6>3D vertical exaggeration</h6>
  <div id="ve"></div><div class="note">1x is true scale. Plan lengths are never exaggerated.</div></div>
   <div><h6>Base layer (3D and plan)</h6>
- <label class="ck"><input type="radio" name="base" value="none" checked> Pipe only</label>
+ <label class="ck"><input type="radio" name="base" value="none"> Pipe only</label>
  <label class="ck"><input type="radio" name="base" value="prog"> Progress view (plain outline, no colour)</label>
- <label class="ck"><input type="radio" name="base" value="sat"> Satellite imagery (needs internet)</label>
+ <label class="ck"><input type="radio" name="base" value="sat" checked> Satellite imagery (needs internet)</label>
  <label class="ck"><input type="radio" name="base" value="dwg"> Drawing imagery (SD-131 plan sheets)</label>
  <label class="ck"><input type="radio" name="base" value="both"> Satellite + drawing</label>
- <label class="ck">Opacity <input type="range" id="bop" min="20" max="100" value="75" style="vertical-align:middle;width:120px"> <span id="bopv">75%</span></label>
- <div class="note" id="satmsg"></div>
+ <label class="ck">Opacity <input type="range" id="bop" min="20" max="100" value="20" style="vertical-align:middle;width:120px"> <span id="bopv">20%</span></label>
+ <div class="note" id="satmsg">Imagery loads live from Esri; nothing is stored in this file.</div>
   <h6>Profile chainage (sheets 01-03, 10-47)</h6>
  <label class="ck"><input type="radio" name="pbasis" value="drw"> Tender drawing chainage</label>
  <label class="ck"><input type="radio" name="pbasis" value="pos"> Matched to route by position</label>

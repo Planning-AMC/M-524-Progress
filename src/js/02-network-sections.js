@@ -67,7 +67,7 @@ const SECS=[{id:"NET",name:"Whole network",from:0,to:NETEND,net:true,grp:"ov",su
 SECS.splice(SECS.findIndex(s=>s.id==="AV-03"),0,{id:"IC-01",name:"IC-01 Valve Chamber (detail)",from:1988,to:2012,cham:true,ic:true,grp:"cm",ph:true,sheet:"04",sub:"CH 2+000 | placeholder layout"});
 SECS.unshift({id:"PROG",name:"Progress entry",from:0,to:NETEND,prog:true,grp:"pr",sub:"Pipeline progress by chainage - from the daily sheet or typed"});
 SECS.splice(1,0,{id:"CHK",name:"Chamber checklist",from:0,to:NETEND,prog:true,grp:"pr",sub:"10 chambers"});
-let S={sec:"NET",view:"v3d",ve:1,base:"none",op:0.75,zoom:null,span:null,legend:false,det:false};
+let S={sec:"NET",view:"v3d",ve:1,base:"sat",op:0.2,zoom:null,span:null,legend:false,det:false};
 const DET=()=>!!S.det;
 const E0=M.lines["7A"].hz[0].E, N0=M.lines["7A"].hz[0].N, L0=40;
 const $=id=>document.getElementById(id);
